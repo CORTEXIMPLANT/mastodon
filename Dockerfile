@@ -408,6 +408,12 @@ RUN \
   # Set Mastodon user as owner of tmp folder
   chown -R mastodon:mastodon /opt/mastodon/tmp;
 
+# install msmtp for sendmail-compat
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends msmtp \
+ && ln -sf /usr/bin/msmtp /usr/sbin/sendmail \
+ && rm -rf /var/lib/apt/lists/*
+
 # Set the running user for resulting container
 USER mastodon
 # Expose default Puma ports
